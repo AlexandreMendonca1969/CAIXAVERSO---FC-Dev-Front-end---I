@@ -1,0 +1,211 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+    <title>Nome da Empresa</title>
+  </head>
+
+  <body>
+    <header>
+      <div id="header-container" style="display: none">
+        <h1>Nome da Empresa</h1>
+      </div>
+
+      <div id="usuario-logado" style="display: none">
+        <p></p>
+
+        <button id="sair" type="button">Sair</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="container-login">
+        <div id="logo-empresa">
+          <h1>Nome da Empresa</h1>
+        </div>
+
+        <div id="login">
+          <div id="usuario-login">
+            <label for="usuario-input">Usuário:</label>
+
+            <input
+              id="usuario-input"
+              name="usuario-input"
+              type="text"
+              value=""
+              placeholder="Digite o usuário..."
+            />
+          </div>
+
+          <button id="botao-login" type="button">Entrar</button>
+        </div>
+      </div>
+
+      
+      <div id="clientes" style="display: none">
+        <h1>Gestão de Clientes</h1>
+      </div>
+      
+
+      <div id="display-clientes" style="display: none">
+        <div id="formulario-cliente" style="display: none">
+          <form id="cadastro-cliente">
+            <fieldset id="campo1">
+              <h2>Cadastro</h2>
+              <input id="id-cliente" type="hidden"/>
+              <div class="field">
+                <label for="nome-do-cliente">
+                  Nome do cliente: <sup>*</sup>
+                </label>
+                <input
+                  id="nome-do-cliente"
+                  type="text"
+                  placeholder="Nome do cliente..."
+                  name="nome-do-cliente"
+                  value=""
+                />
+              </div>
+              <div class="field">
+                <label for="email-do-cliente"> Email: <sup>*</sup></label>
+                <input
+                  id="email-do-cliente"
+                  type="email"
+                  value=""
+                  placeholder="Email..."
+                  name="email-do-cliente"
+                />
+              </div>
+
+              <div class="field">
+                <label for="plano"> Plano <sup>*</sup> </label>
+                <select id="plano">
+                  <option value="Plano" disabled selected>Plano</option>
+                  <option value="Gold">Gold</option>
+                  <option value="Silver">Silver</option>
+                  <option value="Bronze">Bronze</option>
+                </select>
+              </div>
+              <button id="salvar-cadastro-cliente" type="submit">Salvar</button>
+              <button id="fechar-cadastro-cliente" type="button">Fechar</button>
+              <button id="limpar-cadastro-cliente" type="button">Limpar</button>
+            </fieldset>
+            <fieldset id="campo2">
+              <h2>Endereço</h2>
+              <div class="field">
+                <label for="cep-do-cliente"> CEP: <sup>*</sup> </label>
+                <input
+                  id="cep-do-cliente"
+                  type="text"
+                  placeholder="CEP do cliente..."
+                  name="cep-do-cliente"
+                  value=""
+                />
+              </div>
+              <div class="field">
+                <label for="rua-do-cliente"> Rua: </label>
+                <input
+                  id="rua-do-cliente"
+                  type="text"
+                  value=""
+                  name="rua-do-cliente"
+                />
+              </div>
+              <div class="field">
+                <label for="bairro-do-cliente"> Bairro: </label>
+                <input
+                  id="bairro-do-cliente"
+                  type="text"
+                  value=""
+                  name="bairro-do-cliente"
+                />
+              </div>
+              <div class="field">
+                <label for="cidade-do-cliente"> Cidade: </label>
+                <input
+                  id="cidade-do-cliente"
+                  type="text"
+                  value=""
+                  name="cidade-do-cliente"
+                />
+                <label for="uf-do-cliente"> UF: </label>
+                <input
+                  id="uf-do-cliente"
+                  type="text"
+                  value=""
+                  name="uf-do-cliente"
+                />
+              </div>
+              </div>
+            </fieldset>
+          </form>
+        </div>
+      </div>
+
+      <div id="cabecalho-clientes-container" style="display: none">
+        <div id="buscar-clientes">
+          <button id="botao-cadastrar-cliente" type="button">Cadastrar clientes</button>
+          <label for="input-buscar-cliente">Buscar cliente:</label>
+
+          <input
+            type="text"
+            id="input-buscar-cliente"
+            name="input-buscar-cliente"
+            value=""
+            placeholder="Digite o nome..."
+          />
+          <label for="input-buscar-cliente-usuario"
+            >Buscar cliente por operador:</label
+          >
+
+          <input
+            type="text"
+            id="input-buscar-cliente-usuario"
+            name="input-buscar-cliente-usuario"
+            value=""
+            placeholder="Digite o operador..."
+          />
+          <button id="botao-limpar-busca" type="button">Limpar consulta</button>
+        </div>
+      </div>
+
+      <div id="cards-clientes" style="display: none">
+        <section id="section-cards-clientes">
+          <h1>Lista de clientes</h1>
+          <div id="card-dos-clientes"></div>
+        </section>
+      </div>
+    </main>
+
+    <div id="spinner" style="display:none;">
+      <div class="loader-icon"></div>
+      <p id="spinner-text"></p>
+    </div>
+
+
+    <footer id="footer-container" style="display: none">
+          <div class="footer-content">
+            <div class="footer-left">
+              <p>Nome da Empresa  <span> @copyright 2026</span></p>
+            </div>
+            <div class="footer-right">
+              <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+              <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+  </body>
+</html>
